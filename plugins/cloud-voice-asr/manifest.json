@@ -1,0 +1,28 @@
+{
+  "id": "oris.cloud_voice_asr",
+  "name": "Oris",
+  "icon": "🎙️",
+  "description": "Oris — 非官方第三方多引擎云端语音识别插件（内置第三方客户端接入参数，支持豆包、千问、讯飞与百度切换）。",
+  "version": "2.0.0",
+  "type": "speech",
+  "entry": "main.js",
+  "platforms": ["android"],
+  "minHostVersion": "3.0.0",
+  "capabilities": {
+    "speech": {
+      "inputMode": "streaming",
+      "supportsPartialResults": true,
+      "requiresNetwork": true
+    }
+  },
+  "network": {
+    "hosts": [
+      "log-klink.zijieapi.com",
+      "frontier-audio-ime-ws.doubao.com",
+      "voice-input.qianwen.com",
+      "100ime-iat-api.xfyun.cn",
+      "vse.baidu.com",
+      "ime.oceancloudapi.com"
+    ]
+  }
+}

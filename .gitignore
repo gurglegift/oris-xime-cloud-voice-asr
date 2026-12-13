@@ -1,0 +1,12 @@
+.tools/
+build/
+dist/
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+plugins/cloud-voice-asr/xime-plugin.d.ts
+

@@ -1,0 +1,27 @@
+{
+  "name": "oris-xime-cloud-voice-asr",
+  "version": "2.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Oris — Xime v3 非官方第三方多引擎云端语音识别插件（内置第三方客户端接入参数，支持豆包 / 千问 / 讯飞 / 百度）",
+  "author": "gurglegift (https://github.com/gurglegift)",
+  "homepage": "https://github.com/gurglegift/oris-xime-cloud-voice-asr#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gurglegift/oris-xime-cloud-voice-asr.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gurglegift/oris-xime-cloud-voice-asr/issues"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-xipm.mjs",
+    "check": "node scripts/build-and-pack.mjs check",
+    "typecheck": "node scripts/build-and-pack.mjs typecheck",
+    "build": "node scripts/build-and-pack.mjs build",
+    "audit:api": "node scripts/build-and-pack.mjs audit-api",
+    "test": "node scripts/build-and-pack.mjs test",
+    "pack": "node scripts/build-and-pack.mjs pack",
+    "smoke": "node scripts/live-smoke.mjs",
+    "package": "node scripts/build-and-pack.mjs"
+  }
+}

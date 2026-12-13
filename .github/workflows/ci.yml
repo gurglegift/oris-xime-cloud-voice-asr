@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup xipm, check, typecheck, build, audit-api, test and pack
+        run: node scripts/build-and-pack.mjs
+
+      - name: Verify xime-plugin.d.ts is not tracked by git
+        shell: bash
+        run: |
+          if git ls-files --error-unmatch plugins/cloud-voice-asr/xime-plugin.d.ts >/dev/null 2>&1; then
+            echo "ERROR: plugins/cloud-voice-asr/xime-plugin.d.ts must not be tracked in git" >&2
+            exit 1
+          fi
+
+      - name: Upload .xipk release artifact
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-voice-asr-xipk
+          path: dist/*.xipk
+          if-no-files-found: error
